@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能交通出行规划与设施评估助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <h1>智能交通助手</h1>
+          <p>出行规划 / 设施评估 / 改善建议</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="功能模式">
+        <button class="tab active" data-tab="trip" type="button">出行</button>
+        <button class="tab" data-tab="facility" type="button">设施</button>
+        <button class="tab" data-tab="knowledge" type="button">知识库</button>
+      </div>
+
+      <section class="panel active" id="trip-panel">
+        <label>起点
+          <input id="origin" value="学校南门" autocomplete="off">
+        </label>
+        <label>终点
+          <input id="destination" value="广州南站" autocomplete="off">
+        </label>
+        <div class="two-col">
+          <label>距离 km
+            <input id="distance" type="number" min="0.5" step="0.5" value="18">
+          </label>
+          <label>出发时段
+            <select id="period">
+              <option value="peak">早晚高峰</option>
+              <option value="normal">平峰</option>
+              <option value="night">夜间</option>
+            </select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>偏好</legend>
+          <label class="choice"><input type="radio" name="preference" value="fast" checked> 最快</label>
+          <label class="choice"><input type="radio" name="preference" value="green"> 低碳</label>
+          <label class="choice"><input type="radio" name="preference" value="cheap"> 低费用</label>
+          <label class="choice"><input type="radio" name="preference" value="comfort"> 舒适</label>
+        </fieldset>
+        <button class="primary" id="plan-trip" type="button">生成方案</button>
+      </section>
+
+      <section class="panel" id="facility-panel">
+        <div class="two-col">
+          <label>小时交通量 pcu/h
+            <input id="flow" type="number" min="100" step="50" value="1650">
+          </label>
+          <label>通行能力 pcu/h
+            <input id="capacity" type="number" min="100" step="50" value="2100">
+          </label>
+        </div>
+        <div class="two-col">
+          <label>公交站距 m
+            <input id="stop-spacing" type="number" min="100" step="50" value="620">
+          </label>
+          <label>平均延误 s
+            <input id="delay" type="number" min="0" step="5" value="48">
+          </label>
+        </div>
+        <label>现象描述
+          <textarea id="facility-note" rows="5">路口早高峰左转排队较长，公交站靠近交叉口，非机动车与右转车辆冲突明显。</textarea>
+        </label>
+        <button class="primary" id="assess-facility" type="button">评估设施</button>
+      </section>
+
+      <section class="panel" id="knowledge-panel">
+        <div class="kb-list" id="kb-list"></div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="result-title">多模式出行方案</h2>
+          <p id="result-subtitle">输入需求后，系统会给出路径、时间、费用、碳排放与理由。</p>
+        </div>
+        <div class="score">
+          <span id="score-value">A</span>
+          <small id="score-label">推荐等级</small>
+        </div>
+      </header>
+
+      <section class="map-stage" aria-label="交通网络示意">
+        <canvas id="network" width="1200" height="430"></canvas>
+      </section>
+
+      <section class="result-grid">
+        <article class="result-block main-result">
+          <h3>智能体回答</h3>
+          <div id="answer"></div>
+        </article>
+        <article class="result-block">
+          <h3>指标对比</h3>
+          <div class="metric-table" id="metrics"></div>
+        </article>
+        <article class="result-block">
+          <h3>推理依据</h3>
+          <ul id="rationale"></ul>
+        </article>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
